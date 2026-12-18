@@ -18,6 +18,16 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173', cre
 app.use(express.json());
 app.use(morgan('dev'));
 
+app.get('/', (_req, res) => {
+  res.json({
+    service: 'Connection Desk API',
+    status: 'ok',
+    message: 'This is the backend API. Open the frontend website to use the app.',
+    frontend: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'connectdesk-api', timestamp: new Date().toISOString() });
 });
