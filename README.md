@@ -285,22 +285,29 @@ Debugging/validation performed:
 
 ## AI Development Experience (Code0)
 
-I used **Code0** as an AI development assistant throughout the build and debugging process. It helped speed up implementation, troubleshoot issues faster, and improve feature quality while I validated the changes locally.
+I used **Code0** as an AI development assistant during development, debugging, and documentation of this project. Code0 helped me move faster by analyzing the codebase, suggesting fixes, and implementing changes, while I independently tested and verified the final behavior.
 
-### How I used Code0
-- Debugging runtime/backend issues by tracing logs and code paths
-- Implementing feature enhancements in both frontend and backend
-- Refactoring UI states for better user experience
-- Integrating and validating email-based workflows
-- Supporting Git/GitHub setup and documentation
+### Development Activities (Using Code0)
 
-### 3-5 Specific Tasks Where I Used Code0
-1. **Debugged MongoDB Atlas sign-in issue (TLS/connection failure):** Code0 analyzed the server logs and connection flow, identified Atlas connectivity/IP whitelist fallback behavior, and guided the fix so the app connected to the correct database.
-2. **Implemented Discover page connection-state UI:** Code0 updated the Discover page to show `Connected`, `Pending`, and `Respond` states based on existing connections instead of always showing `Connect`.
-3. **Added notification indicator for incoming requests:** Code0 added a notification count/badge in the navbar (via auth context + connection polling/refresh) so users can see new incoming connection requests.
-4. **Built automated connection emails:** Code0 extended the Nodemailer mailer and connection controller to send automated emails to both users when a connection request is accepted.
-5. **Prepared GitHub/project documentation:** Code0 helped organize the project for GitHub submission and drafted a recruiter-friendly README with setup, architecture, and feature details.
+#### 1. Debugged MongoDB Atlas sign-in/connection issue
+- **How Code0 helped:** Code0 inspected the server logs and backend connection flow (`server/src/config/db.js`, server startup) and identified that the Atlas connection was failing (network/IP whitelist/TLS connection issue), which caused the app to fall back to an in-memory database. This explained why existing Atlas users could not sign in.
+- **What I independently verified:** I checked the MongoDB Atlas Network Access settings (IP whitelist), restarted the backend, and confirmed the server log showed a successful Atlas connection (`MongoDB connected: ...`) instead of the in-memory fallback.
+- **Final outcome:** The backend connected to the correct MongoDB Atlas database and existing users were able to sign in successfully.
 
+#### 2. Implemented Discover page connection-status UI (Connect/Pending/Respond/Connected)
+- **How Code0 helped:** Code0 updated the Discover page (`client/src/pages/DiscoverPage.jsx`) to fetch existing connections and map connection status per user, then changed the button behavior to show the correct state instead of always showing `Connect`.
+- **What I independently verified:** I tested the Discover page in the running app by sending a connection request and confirming the button changed to `Pending`, and that already-connected users show `Connected` (and incoming requests show `Respond`).
+- **Final outcome:** The Discover page now reflects real connection status, preventing duplicate requests and making the collaboration flow clearer.
+
+#### 3. Added notification indicator for incoming connection requests
+- **How Code0 helped:** Code0 added notification state/refresh logic in `client/src/context/AuthContext.jsx` and displayed a badge/count on the `Connections` nav item in `client/src/components/Navbar.jsx`, with refresh after connection actions.
+- **What I independently verified:** I triggered/checked incoming pending requests and confirmed the navbar showed a notification badge/count and that it updated after opening/responding on the Connections page.
+- **Final outcome:** Users can now see when they have pending connection requests through a visible notification indicator in the navbar.
+
+#### 4. Added automated email notification when users get connected
+- **How Code0 helped:** Code0 extended `server/src/utils/mailer.js` with a connection-accepted email function and updated `server/src/controllers/connectionController.js` to send emails to both users when a request is accepted (without blocking the API response on email failure).
+- **What I independently verified:** I reviewed the SMTP configuration in `server/.env`, tested the accept-connection flow, and confirmed the API completes successfully while email sending is triggered/logged safely when SMTP is configured.
+- **Final outcome:** When two users connect, both receive an automated email notification, improving communication and user engagement.
 ## Recruiter Highlights
 
 - End-to-end **MERN** implementation (frontend + backend + database)
