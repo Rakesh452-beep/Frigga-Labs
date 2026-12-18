@@ -1,7 +1,6 @@
 const User = require('../models/User');
 const HttpError = require('../utils/httpError');
 const asyncHandler = require('../utils/asyncHandler');
-const { isCloudinaryConfigured, uploadImageBuffer } = require('../utils/cloudinary');
 
 exports.getMe = asyncHandler(async (req, res) => {
   res.json({ user: req.user.toSafeObject() });
@@ -70,19 +69,7 @@ exports.getUserById = asyncHandler(async (req, res) => {
 
 exports.uploadAvatar = asyncHandler(async (req, res) => {
   if (!req.file) throw new HttpError(400, 'No image file uploaded');
-
-  let avatarUrl;
-  if (isCloudinaryConfigured() && req.file.buffer) {
-    const result = await uploadImageBuffer(req.file.buffer, {
-      folder: 'connectdesk/avatars',
-      publicId: `user-${req.user._id}`,
-    });
-    avatarUrl = result.secure_url;
-  } else {
-    if (!req.file.filename) throw new HttpError(500, 'Upload failed');
-    avatarUrl = `/uploads/avatars/${req.file.filename}`;
-  }
-
+  const avatarUrl = `/uploads/avatars/${req.file.filename}`;
   const user = await User.findByIdAndUpdate(req.user._id, { avatarUrl }, { new: true, runValidators: true });
   res.json({ user: user.toSafeObject(), avatarUrl });
 });
