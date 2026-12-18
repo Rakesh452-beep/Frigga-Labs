@@ -4,6 +4,8 @@ Connection Desk is a full-stack MERN student networking platform that helps stud
 
 > Built with a modern dark UI and a practical product flow: **Discover -> Connect -> Collaborate**.
 
+**Code0 Documentation (Submission Requirement):** See [CODE0_DEVELOPMENT_ACTIVITIES.md](./CODE0_DEVELOPMENT_ACTIVITIES.md) for the 3-5 Code0 development activities (how Code0 helped, what was independently verified, and final outcome).
+
 ![Connection Desk - Discover](./screenshots/02-discover.png)
 
 ## Project Description
@@ -284,6 +286,8 @@ Debugging/validation performed:
 - Deployment/production hardening (rate limiting, monitoring, CI/CD) can be improved further.
 
 ## AI Development Experience (Code0)
+
+> **Detailed submission document:** [CODE0_DEVELOPMENT_ACTIVITIES.md](./CODE0_DEVELOPMENT_ACTIVITIES.md)
 
 I used **Code0** as an AI development assistant during development, debugging, and documentation of this project. Code0 helped me move faster by analyzing the codebase, suggesting fixes, and implementing changes, while I independently tested and verified the final behavior.
 
