@@ -1,94 +1,164 @@
-# Connection Desk
+﻿# Connection Desk (Frigga Labs)
 
-Connection Desk is a full-stack student networking platform that helps students discover peers by skills and availability, send connection requests, and collaborate through messages. It is built as a MERN application (MongoDB, Express.js, React.js, Node.js).
+Connection Desk is a full-stack MERN student networking platform that helps students discover the right collaborators for projects, hackathons, and learning groups. Students can create skill-based profiles, find peers by skills/availability, send connection requests, chat after connecting, and receive automated email updates.
 
-> This project was built as a practical MERN-stack assessment submission, keeping the Connection Desk front-end concept/design direction (dark, modern student networking UI) while implementing a complete functional backend and data layer.
+> Built with a modern dark UI and a practical product flow: **Discover -> Connect -> Collaborate**.
 
-## Problem Statement
+![Connection Desk Home](./screenshots/home.png)
 
-Students often struggle to find the right collaborators for projects, hackathons, and learning groups. Connection Desk solves this by letting students create skill-based profiles, mark availability, discover relevant peers, and connect directly.
+## Project Description
 
-## Features
+Finding the right teammate is often harder than building the project. Connection Desk solves this by giving students a focused place to:
 
-- **Authentication**: Register, log in, and persistent session using JWT.
-- **Student profiles**: Name, bio, location, skills, interests, and availability status.
-- **Discover students**: Search/filter by name/keyword, skill, and availability.
-- **Connection requests**: Send, receive, accept, or decline collaboration requests.
-- **Messaging**: Send messages within accepted connections.
-- **Validation & error handling**: Server-side validation, safe API errors, and user-facing feedback in UI.
-- **Responsive UI**: Dark, modern interface that works on desktop and mobile.
+- showcase their skills, interests, and availability,
+- discover relevant peers quickly,
+- send/accept collaboration requests,
+- message accepted connections,
+- and get email confirmations for important actions (OTP verification and connection success).
 
-## Tech Stack
+This project was developed as a MERN-stack application with a responsive frontend, secure backend APIs, MongoDB data models, and real SMTP email integration.
 
-**Frontend**
-- React.js (Vite)
-- React Router
-- CSS (custom dark UI)
+## Features & Functionality
 
-**Backend**
-- Node.js
-- Express.js
-- JWT authentication (`jsonwebtoken`)
-- Password hashing (`bcryptjs`)
-- Validation & middleware-based error handling
+### 1. Authentication & Security
+- **User registration & login** with JWT-based authentication.
+- **Password hashing** using `bcryptjs`.
+- **Protected routes/APIs** using auth middleware.
+- **Persistent sessions** (token-based) on the frontend.
+- **Email OTP verification** during sign-up (6-digit OTP, expiry-based verification).
+- **Resend OTP** support.
+- **Demo login flow** for quick testing.
 
-**Database**
-- MongoDB
-- Mongoose ODM
+### 2. Student Profiles
+- Create and update profile details:
+  - Name, bio, location
+  - Skills
+  - Interests
+  - Availability status (`Available`, `Not Available`, `Open to Collaborate`)
+- Profile avatar upload support.
+- Profile data is used for discovery and collaboration matching.
+
+### 3. Discover & Smart Connection Flow
+- Discover students with search/filter support (name/keyword/skill/availability).
+- Student cards show bio, skills, interests, and availability.
+- **Connection status-aware actions** on Discover page:
+  - `Connect` (new request)
+  - `Pending` (request already sent)
+  - `Respond` (incoming request)
+  - `Connected` (already connected)
+- Prevents duplicate/confusing connect actions by reflecting real connection state.
+
+### 4. Connection Requests & Collaboration
+- Send connection requests with a note.
+- View **incoming**, **sent**, and **accepted** connections.
+- Accept or decline incoming requests.
+- Only accepted connections can message each other.
+
+### 5. Real-Time-Style Notifications (UI)
+- **Notification badge/count** on the `Connections` nav item for incoming pending requests.
+- Notification count refreshes automatically (polling) and after connection actions.
+- Helps users quickly notice new collaboration requests.
+
+### 6. Messaging
+- One-to-one messaging between accepted connections.
+- Message history per connection.
+- Clean chat-style UI in the Connections page.
+
+### 7. Email Integration (SMTP / Nodemailer)
+- **OTP verification emails** are sent during registration/resend OTP.
+- **Automated connection emails** are sent to **both users** when a connection request is accepted.
+- Email sending is handled through Nodemailer SMTP configuration (`server/.env`).
+- Email failures are handled safely (core app flow continues, errors logged).
+
+### 8. Reliable Backend & UX
+- Centralized error handling middleware.
+- Request validation and meaningful API error responses.
+- MongoDB connection with fallback handling for local demo scenarios.
+- Responsive, modern dark UI.
+
+## Technologies Used
+
+### Frontend
+- **React.js** (Vite)
+- **React Router**
+- **CSS** (custom responsive dark UI)
+- **Fetch API** (API client wrapper)
+
+### Backend
+- **Node.js**
+- **Express.js**
+- **MongoDB + Mongoose**
+- **JWT (`jsonwebtoken`)** for authentication
+- **bcryptjs** for password hashing
+- **Nodemailer** for SMTP email delivery (OTP + connection notifications)
+- **Multer** for avatar/file upload handling
+- **dotenv, cors, morgan**
+
+### Database
+- **MongoDB Atlas** (cloud) / Local MongoDB (supported)
+
+### Tools
+- **Git & GitHub**
+- **Code0** (AI coding assistant used during development)
 
 ## Application Architecture
 
 ```text
 connectdesk/
-├── client/                 # React frontend (Vite)
+├── client/                         # React frontend (Vite)
 │   ├── src/
-│   │   ├── components/     # Reusable UI components (Navbar)
-│   │   ├── context/        # Auth context (session/user state)
-│   │   ├── lib/            # API helper
-│   │   ├── pages/          # Auth, Discover, Profile, Connections pages
-│   │   ├── App.jsx         # Routes + protected route guards
-│   │   └── index.css       # App styling
-│   └── vite.config.js      # Dev server + /api proxy to backend
+│   │   ├── components/             # Reusable UI (Navbar)
+│   │   ├── context/                # Auth context (session + notifications)
+│   │   ├── lib/                    # API helper
+│   │   ├── pages/                  # Auth, Discover, Connections, Profile
+│   │   ├── App.jsx                 # Routes + route guards
+│   │   ├── main.jsx                # App entry
+│   │   └── index.css               # Styling
+│   └── vite.config.js              # Dev server + /api proxy
 │
-├── server/                 # Express backend
+├── server/                         # Express backend
 │   ├── src/
-│   │   ├── config/         # MongoDB connection
-│   │   ├── controllers/    # Request handlers (auth/users/connections/messages)
-│   │   ├── middleware/     # JWT auth + centralized error handler
-│   │   ├── models/         # Mongoose schemas (User, Connection, Message)
-│   │   ├── routes/         # API route definitions
-│   │   ├── utils/          # Async handler / HTTP error utilities
-│   │   └── index.js        # App entry point
+│   │   ├── config/                 # MongoDB connection
+│   │   ├── controllers/            # Auth, users, connections, messages logic
+│   │   ├── middleware/             # JWT auth + error handling
+│   │   ├── models/                 # Mongoose schemas (User, Connection, Message)
+│   │   ├── routes/                 # REST API routes
+│   │   ├── utils/                  # mailer, async/error helpers
+│   │   └── index.js                # Server entry point
 │   ├── .env.example
 │   └── package.json
+│
+├── screenshots/                    # README screenshots
 └── README.md
 ```
 
-### API Overview
+### API Overview (Main Endpoints)
+- `POST /api/auth/register` - Register user and send OTP
+- `POST /api/auth/verify-otp` - Verify OTP
+- `POST /api/auth/resend-otp` - Resend OTP
+- `POST /api/auth/login` - Login
+- `GET /api/auth/me` - Current authenticated user
+- `GET /api/users` - Discover users (filters/search)
+- `GET /api/users/me` / `PUT /api/users/me` - Profile view/update
+- `POST /api/connections` - Send connection request
+- `GET /api/connections` - List my connections (supports status filter)
+- `PUT /api/connections/:id` - Accept/reject connection request (triggers connection emails on accept)
+- `GET /api/messages/:connectionId` - Get messages
+- `POST /api/messages/:connectionId` - Send message
+- `GET /api/health` - Health check
 
-- `POST /api/auth/register` — create account
-- `POST /api/auth/login` — log in
-- `GET /api/auth/me` — current user (protected)
-- `GET /api/users` — discover users (search/skill/availability filters)
-- `GET /api/users/me` / `PUT /api/users/me` — view/update own profile
-- `POST /api/connections` — send connection request
-- `GET /api/connections` — list my connections
-- `PUT /api/connections/:id` — accept/reject a request
-- `GET /api/messages/:connectionId` — list messages for an accepted connection
-- `POST /api/messages/:connectionId` — send a message
-- `GET /api/health` — health check
-
-## Setup & Installation
+## Setup and Installation Instructions
 
 ### Prerequisites
-- Node.js (v18+ recommended)
-- npm
-- MongoDB (local MongoDB or MongoDB Atlas)
+- **Node.js** (v18+ recommended)
+- **npm**
+- **MongoDB** (local MongoDB or MongoDB Atlas)
+- (Optional but recommended) **SMTP email account/app password** for OTP and connection emails
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
-cd connectdesk
+git clone https://github.com/Rakesh452-beep/Frigga-Labs.git
+cd Frigga-Labs
 ```
 
 ### 2. Backend setup
@@ -98,14 +168,23 @@ npm install
 cp .env.example .env
 ```
 
-Edit `server/.env` with your values:
+Update `server/.env` with your values:
 
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/connectdesk
 JWT_SECRET=replace_with_a_long_random_secret
 CLIENT_ORIGIN=http://localhost:5173
+
+# SMTP (required for real OTP emails / connection emails)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+MAIL_FROM="Connection Desk <your_email@gmail.com>"
 ```
+
+> **Note:** For Gmail, use an **App Password** (not your normal Gmail password).
 
 ### 3. Frontend setup
 ```bash
@@ -113,99 +192,80 @@ cd ../client
 npm install
 ```
 
-(Optional) create `client/.env` if your API is not on the same origin/proxy:
+(Optional) create `client/.env` if your API URL is different:
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-## Run the Application
+## Instructions to Run the Application
 
-Open two terminals.
-
-**Terminal 1 — start backend**
+### Start the backend (Terminal 1)
 ```bash
 cd server
 npm run dev
 ```
-API runs at: `http://localhost:5000`
+Backend runs on: `http://localhost:5000`
 
-**Terminal 2 — start frontend**
+### Start the frontend (Terminal 2)
 ```bash
 cd client
 npm run dev
 ```
-App runs at: `http://localhost:5173`
+Frontend runs on: `http://localhost:5173`
 
-## How to Test (Manual)
-
-1. Register two different student accounts (use two browsers/incognito).
-2. Complete profile skills/availability on both accounts.
-3. From one account, search/discover the other student and send a connection request.
-4. From the second account, accept the request in the Connections page.
-5. Exchange messages in the accepted connection thread.
-6. Verify validation: try registering with an existing email, logging in with wrong password, or sending an empty message.
+### Quick Demo Flow
+1. Register a new user (OTP verification flow).
+2. Complete your profile (skills, interests, availability).
+3. Open **Discover** and connect with another student.
+4. The other user sees a **notification badge** on Connections and accepts the request.
+5. Once connected, both users can message each other and receive **automated connection emails**.
 
 ## Screenshots / Demo
 
-Add screenshots or a short demo video/GIF here before submission:
+### Home / Discover UI
+![Connection Desk Screenshot](./screenshots/home.png)
 
-- `docs/screenshots/auth.png` — Login/Register
-- `docs/screenshots/discover.png` — Discover students
-- `docs/screenshots/profile.png` — Profile editing
-- `docs/screenshots/connections.png` — Requests & messaging
-
-> Tip: create a `docs/screenshots/` folder and place images there, then update the links above.
+### Demo (Recommended to capture)
+You can add a short GIF/video demo showing:
+- Sign up + OTP verification
+- Discover page connect status (`Connect` -> `Pending` -> `Connected`)
+- Incoming request notification badge
+- Accept connection + messaging
+- Connection email notification
 
 ## AI Development Experience (Code0)
 
-**Tool used:** [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
+I used **Code0** as an AI development assistant throughout the build and debugging process. It helped speed up implementation, troubleshoot issues faster, and improve feature quality while I validated the changes locally.
 
-I used Code0 during development to speed up implementation while manually reviewing, validating, and testing every change.
+### How I used Code0
+- Debugging runtime/backend issues by tracing logs and code paths
+- Implementing feature enhancements in both frontend and backend
+- Refactoring UI states for better user experience
+- Integrating and validating email-based workflows
+- Supporting Git/GitHub setup and documentation
 
-### 3–5 Development Activities Where I Used Code0
+### 3-5 Specific Tasks Where I Used Code0
+1. **Debugged MongoDB Atlas sign-in issue (TLS/connection failure):** Code0 analyzed the server logs and connection flow, identified Atlas connectivity/IP whitelist fallback behavior, and guided the fix so the app connected to the correct database.
+2. **Implemented Discover page connection-state UI:** Code0 updated the Discover page to show `Connected`, `Pending`, and `Respond` states based on existing connections instead of always showing `Connect`.
+3. **Added notification indicator for incoming requests:** Code0 added a notification count/badge in the navbar (via auth context + connection polling/refresh) so users can see new incoming connection requests.
+4. **Built automated connection emails:** Code0 extended the Nodemailer mailer and connection controller to send automated emails to both users when a connection request is accepted.
+5. **Prepared GitHub/project documentation:** Code0 helped organize the project for GitHub submission and drafted a recruiter-friendly README with setup, architecture, and feature details.
 
-> Replace the examples below with your actual Code0 usage before submission.
+## Recruiter Highlights
 
-1. **API route & controller scaffolding**
-   - **How Code0 helped:** Generated an initial draft for Express route/controller structure for auth and user profile endpoints.
-   - **What I independently verified:** Checked request/response shapes, added missing validation, confirmed password hashing and JWT flow, and tested endpoints with real requests.
-   - **Final outcome:** Working auth/profile APIs with proper validation and error responses.
-
-2. **MongoDB schema design**
-   - **How Code0 helped:** Suggested Mongoose schema fields/indexes for `User` and `Connection` models.
-   - **What I independently verified:** Adjusted field constraints, added unique connection index to prevent duplicates, and tested duplicate/invalid input cases.
-   - **Final outcome:** Reliable schemas with validation and duplicate-request protection.
-
-3. **Frontend state & API integration**
-   - **How Code0 helped:** Assisted with React state flow for login/session handling and fetching protected resources.
-   - **What I independently verified:** Verified token storage/restore, protected-route behavior, and error/loading states in the UI.
-   - **Final outcome:** Stable auth flow and protected pages connected to backend APIs.
-
-4. **Debugging & refactoring**
-   - **How Code0 helped:** Helped identify a bug in request-status handling and suggested a cleaner error-handling pattern.
-   - **What I independently verified:** Reproduced the bug manually, applied the fix, and re-tested the full connect/accept/message workflow.
-   - **Final outcome:** Fixed workflow bug and centralized API error handling.
-
-5. **README/documentation drafting** (optional)
-   - **How Code0 helped:** Produced a README outline.
-   - **What I independently verified:** Rewrote sections to match the actual project structure, commands, and tested setup steps.
-   - **Final outcome:** Accurate run/setup documentation.
-
-## Known Limitations
-
-- Messages are fetched via API refresh (no real-time WebSocket updates).
-- No file/image upload for profile avatars (initials avatar used).
-- No automated end-to-end test suite included; manual workflow testing is documented.
-- Production deployment config (separate hosting for client/server) is not included in this repo.
+- End-to-end **MERN** implementation (frontend + backend + database)
+- Real-world features: **auth, OTP email verification, search/discovery, connection workflow, messaging**
+- Practical product UX improvements: **notification badges** and **connection status buttons**
+- **Email automation** for both verification and successful connection events
+- Clean modular structure (controllers/routes/models/middleware/utils)
 
 ## Future Improvements
+- Real-time notifications/messages with Socket.IO
+- Unread message counts and read receipts
+- Connection recommendations based on skills/interests
+- Deployment (Vercel/Render) with production environment configs
 
-- Real-time messaging (Socket.IO)
-- Profile avatars and richer profile fields
-- Pagination/infinite scroll for discovery
-- Unit/integration tests (Jest/Supertest/React Testing Library)
-- Deployment (Vercel for client, Render/Railway for server, MongoDB Atlas)
+---
 
-## License
-
-This project was created for an assessment/submission purpose.
+**Developed by:** Rakesh Kumar  
+**Project:** Connection Desk (Frigga Labs)
