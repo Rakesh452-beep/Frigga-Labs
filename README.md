@@ -245,6 +245,44 @@ A short GIF/video demo can also show:
 - Accept connection + messaging
 - Connection email notification
 
+## Development Requirements Coverage
+
+### 1. Application Development
+- **Problem solved:** Helps students find suitable collaborators based on skills, interests, and availability.
+- **Core workflows:** Register/login (OTP) -> build profile -> discover students -> send/accept connection requests -> message connected users -> receive email notifications.
+- **Frontend:** Built with React.js (Vite) and React Router.
+- **Backend APIs:** Built with Node.js + Express.js REST APIs.
+- **Database:** MongoDB integration using Mongoose models.
+- **Validation & error handling:** Request validation in controllers, JWT auth middleware, centralized error handler, and user-facing UI error messages.
+
+### 2. Code Quality
+- Structured project architecture (`client/` and `server/` separation; routes/controllers/models/middleware/utils).
+- Reusable frontend components/context (`Navbar`, `AuthContext`, API helper).
+- Consistent API patterns with async error handling wrapper.
+- Environment-based configuration (`.env`, `.env.example`).
+
+### 3. Testing & Debugging
+Major workflows tested during development:
+- User registration, OTP verification, resend OTP, login, and protected session restore (`/auth/me`).
+- Profile update (including skills/interests/availability).
+- Discover users and send connection request.
+- Accept/decline requests and connection status updates.
+- Messaging between accepted connections.
+- Email notifications (OTP + connection accepted emails) with SMTP config.
+- MongoDB Atlas connection troubleshooting and server startup validation.
+
+Debugging/validation performed:
+- Verified API responses and error cases (duplicate requests, invalid OTP, unauthorized access, invalid route).
+- Verified database operations (user creation, connection status changes, message storage).
+- Checked server logs for runtime issues (Atlas connectivity/TLS/network issues) and fixed configuration.
+
+## Known Limitations
+- Notifications are based on pending connection requests (polling), not full real-time WebSocket notifications.
+- No unread-message counter/read receipts yet.
+- No forgot-password/reset-password flow yet.
+- Email delivery depends on correct SMTP credentials/network availability.
+- Deployment/production hardening (rate limiting, monitoring, CI/CD) can be improved further.
+
 ## AI Development Experience (Code0)
 
 I used **Code0** as an AI development assistant throughout the build and debugging process. It helped speed up implementation, troubleshoot issues faster, and improve feature quality while I validated the changes locally.
