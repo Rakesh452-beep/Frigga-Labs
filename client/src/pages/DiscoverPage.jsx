@@ -4,12 +4,6 @@ import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 
 const availabilityLabel = { available: 'Available', busy: 'Not Available', 'open-to-collab': 'Open to Collaborate' };
-const API_ORIGIN = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
-function avatarSrc(user) {
-  if (!user?.avatarUrl) return '';
-  if (user.avatarUrl.startsWith('http')) return user.avatarUrl;
-  return `${API_ORIGIN}${user.avatarUrl}`;
-}
 
 export default function DiscoverPage() {
   const { token, user, refreshNotifications } = useAuth();
@@ -171,9 +165,7 @@ export default function DiscoverPage() {
             return (
             <article key={u._id} className="card student-card">
               <div className="student-top">
-                <div className="avatar avatar-lg avatar-photo-wrap">
-                  {avatarSrc(u) ? <img src={avatarSrc(u)} alt={u.name} className="avatar-img" /> : (u.name?.charAt(0)?.toUpperCase() || 'U')}
-                </div>
+                <div className="avatar avatar-lg">{u.name?.charAt(0)?.toUpperCase() || 'U'}</div>
                 <div className="student-meta">
                   <h3 className="student-name">{u.name}</h3>
                   <p className="muted small">{u.location || 'Student'}</p>

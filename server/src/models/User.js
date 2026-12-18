@@ -40,7 +40,6 @@ const userSchema = new mongoose.Schema(
     },
     interests: { type: [String], default: [] },
     location: { type: String, trim: true, maxlength: 60, default: '' },
-    avatarUrl: { type: String, trim: true, default: '' },
     isVerified: { type: Boolean, default: false },
     otpCode: { type: String, select: false },
     otpExpires: { type: Date, select: false },

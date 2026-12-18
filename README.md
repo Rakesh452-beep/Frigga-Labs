@@ -37,7 +37,6 @@ This project was developed as a MERN-stack application with a responsive fronten
   - Skills
   - Interests
   - Availability status (`Available`, `Not Available`, `Open to Collaborate`)
-- Profile avatar upload support.
 - Profile data is used for discovery and collaboration matching.
 
 ### 3. Discover & Smart Connection Flow
@@ -93,7 +92,6 @@ This project was developed as a MERN-stack application with a responsive fronten
 - **JWT (`jsonwebtoken`)** for authentication
 - **bcryptjs** for password hashing
 - **Nodemailer** for SMTP email delivery (OTP + connection notifications)
-- **Multer** for avatar/file upload handling
 - **dotenv, cors, morgan**
 
 ### Database

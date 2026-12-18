@@ -1,11 +1,4 @@
 function errorHandler(err, _req, res, _next) {
-  // Multer errors
-  if (err && err.code === 'LIMIT_FILE_SIZE') {
-    return res.status(400).json({ message: 'Image is too large. Max size is 2MB.' });
-  }
-  if (err && err.message === 'Only image files are allowed') {
-    return res.status(400).json({ message: err.message });
-  }
   // Mongoose duplicate key
   if (err && err.code === 11000) {
     const field = Object.keys(err.keyValue || {})[0] || 'field';

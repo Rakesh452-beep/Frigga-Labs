@@ -1,18 +1,10 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const API_ORIGIN = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
-function avatarSrc(user) {
-  if (!user?.avatarUrl) return '';
-  if (user.avatarUrl.startsWith('http')) return user.avatarUrl;
-  return `${API_ORIGIN}${user.avatarUrl}`;
-}
-
 export default function Navbar() {
   const { user, logout, incomingRequestCount } = useAuth();
   const navigate = useNavigate();
   const handleLogout = () => { logout(); navigate('/auth'); };
-  const src = avatarSrc(user);
 
   return (
     <header className="nav">
@@ -40,9 +32,7 @@ export default function Navbar() {
           {user ? (
             <>
               <div className="user-pill" title={user.email}>
-                <span className="avatar avatar-photo-wrap">
-                  {src ? <img src={src} alt={user.name} className="avatar-img" /> : (user.name?.charAt(0)?.toUpperCase() || 'U')}
-                </span>
+                <span className="avatar">{user.name?.charAt(0)?.toUpperCase() || 'U'}</span>
                 <span className="user-name">{user.name}</span>
               </div>
               <button className="btn btn-ghost btn-sm" onClick={handleLogout}>Logout</button>

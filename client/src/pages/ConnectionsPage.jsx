@@ -3,19 +3,8 @@ import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 
 const statusTone = { pending: 'amber', accepted: 'green', rejected: 'red' };
-const API_ORIGIN = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
-function avatarSrc(user) {
-  if (!user?.avatarUrl) return '';
-  if (user.avatarUrl.startsWith('http')) return user.avatarUrl;
-  return `${API_ORIGIN}${user.avatarUrl}`;
-}
 function Avatar({ user }) {
-  const src = avatarSrc(user);
-  return (
-    <div className="avatar avatar-photo-wrap">
-      {src ? <img src={src} alt={user?.name || 'User'} className="avatar-img" /> : (user?.name?.charAt(0)?.toUpperCase() || 'U')}
-    </div>
-  );
+  return <div className="avatar">{user?.name?.charAt(0)?.toUpperCase() || 'U'}</div>;
 }
 
 export default function ConnectionsPage() {

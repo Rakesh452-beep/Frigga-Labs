@@ -397,9 +397,4 @@ select option { background: #071011; color: #F2F5F5; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Avatar upload / images */
-.avatar-photo-wrap { overflow: hidden; padding: 0; }
-.avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.upload-row { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-.upload-btn { position: relative; }
 .profile-top-info { min-width: 0; }

@@ -66,10 +66,3 @@ exports.getUserById = asyncHandler(async (req, res) => {
   if (!user) throw new HttpError(404, 'User not found');
   res.json({ user });
 });
-
-exports.uploadAvatar = asyncHandler(async (req, res) => {
-  if (!req.file) throw new HttpError(400, 'No image file uploaded');
-  const avatarUrl = `/uploads/avatars/${req.file.filename}`;
-  const user = await User.findByIdAndUpdate(req.user._id, { avatarUrl }, { new: true, runValidators: true });
-  res.json({ user: user.toSafeObject(), avatarUrl });
-});
