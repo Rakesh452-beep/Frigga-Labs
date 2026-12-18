@@ -2,6 +2,14 @@
 
 Connection Desk is a full-stack MERN student networking platform that helps students discover the right collaborators for projects, hackathons, and learning groups. Students can create skill-based profiles, find peers by skills/availability, send connection requests, chat after connecting, and receive automated email updates.
 
+## Live Deployment (Recruiter Links)
+
+- **Frontend / Live Website:** https://frigga-labs.onrender.com
+- **Backend / API:** https://connection-desk.onrender.com
+- **Backend Health Check:** https://connection-desk.onrender.com/api/health
+
+> Open the **Frontend / Live Website** link to use the application. The backend link is the API service.
+
 > Built with a modern dark UI and a practical product flow: **Discover -> Connect -> Collaborate**.
 
 **Code0 Documentation (Submission Requirement):** See [CODE0_DEVELOPMENT_ACTIVITIES.md](./CODE0_DEVELOPMENT_ACTIVITIES.md) for the 3-5 Code0 development activities (how Code0 helped, what was independently verified, and final outcome).

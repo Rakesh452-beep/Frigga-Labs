@@ -1,5 +1,10 @@
 # Code0 Development Activities (Connection Desk)
 
+## Live Deployment Links
+
+- **Frontend / Live Website:** https://frigga-labs.onrender.com
+- **Backend / API:** https://connection-desk.onrender.com
+
 This document records 4 development activities completed using **Code0** for the Connection Desk project. For each activity, it includes how Code0 helped, what was independently verified, and the final outcome.
 
 ## 1. Debugged MongoDB Atlas sign-in/connection issue
