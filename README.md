@@ -4,7 +4,7 @@ Connection Desk is a full-stack MERN student networking platform that helps stud
 
 > Built with a modern dark UI and a practical product flow: **Discover -> Connect -> Collaborate**.
 
-![Connection Desk Home](./screenshots/home.png)
+![Connection Desk - Discover](./screenshots/02-discover.png)
 
 ## Project Description
 
@@ -222,11 +222,23 @@ Frontend runs on: `http://localhost:5173`
 
 ## Screenshots / Demo
 
-### Home / Discover UI
-![Connection Desk Screenshot](./screenshots/home.png)
+### Landing / Auth Page
+![Landing and Auth](./screenshots/01-landing-auth.png)
 
-### Demo (Recommended to capture)
-You can add a short GIF/video demo showing:
+### Discover Page (Connection Status UI)
+Shows student discovery cards with connection actions (`Connect` / `Pending` / `Respond` / `Connected`).
+![Discover Page](./screenshots/02-discover.png)
+
+### Connections Page (Requests + Messaging)
+Shows incoming/sent requests, accepted connections, and messaging panel.
+![Connections Page](./screenshots/03-connections.png)
+
+### Profile Page
+Shows profile details, skills, interests, and availability settings.
+![Profile Page](./screenshots/04-profile.png)
+
+### Demo Flow (Recommended)
+A short GIF/video demo can also show:
 - Sign up + OTP verification
 - Discover page connect status (`Connect` -> `Pending` -> `Connected`)
 - Incoming request notification badge
